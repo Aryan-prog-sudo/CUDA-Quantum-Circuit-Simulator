@@ -1,0 +1,61 @@
+INSTALLATION INSTRUCTIONS
+=========================
+
+Requirements
+------------
+- NVIDIA GPU with a recent driver
+- CUDA Toolkit 12.x (nvcc with C++17 support). RTX 50 series GPUs need
+  CUDA 12.8 or newer.
+- GNU Make
+
+Thrust is used for the measurement step and comes with the CUDA
+Toolkit, so nothing else needs to be installed.
+
+Linux (Ubuntu/Debian) or WSL2
+-----------------------------
+1. Install tools (skip anything already installed):
+     sudo apt-get install build-essential
+   Install the CUDA Toolkit from https://developer.nvidia.com/cuda-downloads
+   (on WSL2 choose Linux > x86_64 > WSL-Ubuntu, and keep the GPU driver
+   installed on the Windows side only)
+
+2. Clone the repository:
+     git clone https://github.com/Aryan-prog-sudo/CUDA-Quantum-Circuit-Simulator.git
+     cd CUDA-Quantum-Circuit-Simulator
+
+3. Build and run:
+     bash run.sh
+
+   Or build and run separately:
+     make
+     ./bin/qsim.exe --circuit grover --qubits 12 --target 42
+
+Windows
+-------
+1. Install Visual Studio (Desktop development with C++) and the
+   CUDA Toolkit.
+2. Recommended: install WSL2 with Ubuntu and follow the Linux steps.
+3. Alternatively, from an "x64 Native Tools Command Prompt":
+     - Build:
+         mkdir bin
+         nvcc -O2 -std=c++17 src/main.cu src/gpu_register.cu src/cpu_register.cpp -o bin/qsim.exe
+     - Run:
+         bin\qsim.exe --circuit ghz --qubits 20 --shots 2000
+         bin\qsim.exe --circuit grover --qubits 12 --target 42 --shots 2000
+         bin\qsim.exe --circuit bench --qubits 24 --cpu-max-qubits 22
+
+macOS
+-----
+CUDA is not supported on recent versions of macOS. Use a Linux
+machine, a cloud GPU instance, or the Coursera lab environment.
+
+Troubleshooting
+---------------
+- "CUDA error ... no kernel image is available": your CUDA Toolkit is
+  too old for the GPU. Install CUDA 12.8 or newer for RTX 50 series.
+- "CUDA error in cudaMalloc state: out of memory": lower --qubits.
+  Every extra qubit doubles the memory needed.
+- The benchmark is slow: the CPU check is single-threaded. Lower
+  --cpu-max-qubits or use --no-verify.
+- "Permission denied" on run.sh: run it with "bash run.sh" or
+  "chmod +x run.sh" first.

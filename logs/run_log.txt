@@ -1,0 +1,40 @@
+GPU: NVIDIA GeForce RTX 5070 (compute capability 12.0, 48 SMs, 12226 MB)
+
+===== GHZ state: 20 qubits, 1048576 amplitudes =====
+Gates              : 20
+GPU time           : 0.220 ms
+Top measured states (2000 shots):
+  |00000000000000000000>  1033
+  |11111111111111111111>  967
+Saved results/ghz_counts.csv
+Expected           : only |0...0> and |1...1>, about 50% each
+CPU time           : 12.509 ms
+Speed-up           : 57.0x
+Max |GPU - CPU|    : 0.00e+00 -> PASS
+GPU: NVIDIA GeForce RTX 5070 (compute capability 12.0, 48 SMs, 12226 MB)
+
+===== Grover search: 12 qubits, looking for |000000101010> among 4096 states =====
+Iterations         : 50
+Gates              : 1312
+GPU time           : 18.918 ms
+P(target)          : 0.999912 (random guess would be 0.000244)
+Top measured states (2000 shots):
+  |000000101010>  2000
+Saved results/grover_counts.csv
+CPU time           : 7.221 ms
+Speed-up           : 0.4x
+Max |GPU - CPU|    : 0.00e+00 -> PASS
+GPU: NVIDIA GeForce RTX 5070 (compute capability 12.0, 48 SMs, 12226 MB)
+
+===== Benchmark: 5 layers of H + CNOT chain + Z =====
+ qubits   amplitudes   gates      gpu_ms      cpu_ms   speedup   max_error
+     10         1024     120       1.801       0.160      0.1x    0.00e+00
+     12         4096     145       1.919       0.669      0.3x    0.00e+00
+     14        16384     170       4.038       2.925      0.7x    0.00e+00
+     16        65536     195       1.331      13.835     10.4x    0.00e+00
+     18       262144     220       2.013      66.239     32.9x    0.00e+00
+     20      1048576     245       3.284     297.230     90.5x    0.00e+00
+     22      4194304     270       5.443    1311.846    241.0x    0.00e+00
+     24     16777216     295     118.260     skipped         -           -
+Saved results/benchmark.csv
+All CPU checks PASS
